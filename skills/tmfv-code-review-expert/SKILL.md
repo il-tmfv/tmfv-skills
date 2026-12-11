@@ -23,16 +23,22 @@ Perform a structured review of the current git changes with focus on SOLID, arch
 
 ### 1) Preflight context
 
-- Use `git status -sb`, `git diff --stat`, and `git diff` to scope changes.
-- If needed, use `rg` or `grep` to find related modules, usages, and contracts.
+- Use `git status -sb`, `git diff --stat`, and `git diff` to list the changed lines.
+- If needed, use `rg` or `grep` to find related modules, usages, and contracts. A finding that depends on that code waits for **Closed trace** in step 2.
 - Identify entry points, ownership boundaries, and critical paths (auth, payments, data writes, network).
 
 **Edge cases:**
 - **No changes**: If `git diff` is empty, inform user and ask if they want to review staged changes or a specific commit range.
-- **Large diff (>500 lines)**: Summarize by file first, then review in batches by module/feature area.
+- **Large diff (>500 lines)**: Summarize by file first, then review in batches by module/feature area. Each batch obeys **Diff scope**.
 - **Mixed concerns**: Group findings by logical feature, not just file order.
 
-### 2) SOLID + architecture smells
+### 2) Scope the findings, then SOLID
+
+**Diff scope.** A finding cites a line the diff adds or modifies. Read that changed file in full before judging the line. Code outside the diff is read only to close a trace, and is not itself a finding.
+
+**Closed trace.** A finding that depends on a caller, a callee, or the other side of a boundary is ready only after that code is open and the path is finished. Ready means the trace shows the bug. A path that already handles it, or a path you cannot open, is not a finding: name a path you cannot open under areas not covered in step 6.
+
+Every finding in steps 2–5 cites a changed line and rests on a closed trace.
 
 - Load `references/solid-checklist.md` for specific prompts.
 - Look for:
