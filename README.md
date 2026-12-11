@@ -52,6 +52,7 @@ Task artifacts always start with the task number (tracker key, e.g. `core-2401`)
 - `tmfv-ocr-review-fix-loop` — same loop with the `ocr` CLI as the per-round detector and the expert agent only on clean rounds; WIP commits + soft reset
 - `tmfv-code-review` — two-axis review (Standards + Spec)
 - `tmfv-code-review-expert` — SOLID/security/reliability review
+- `tmfv-deslop` — strip AI slop from the branch diff; behavior unchanged
 - `tmfv-grilling` — relentless interview over a design tree
 - `tmfv-grill-with-docs` — grilling + domain modeling
 - `tmfv-domain-modeling` — glossary + ADRs in `.tmfv/`
