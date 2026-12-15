@@ -11,7 +11,13 @@ Use this template for writing the PR body:
 ```markdown
 ## Summary
 
+<one sentence: what will be different for the user — an outcome, not a mechanism>
+
+<bugfix only — **Cause:** why it broke, one sentence>
+
 <diagram, diff-sketch, or tree>
+
+<a real fork existed — **Chosen over:** rejected option, why not; price accepted>
 
 ## Evidence
 
@@ -35,7 +41,13 @@ Skip all preambles and keep prose brief. Use the user's domain language from `.t
 
 ### Summary
 
-Pick the smallest view that makes the key point clear.
+Open with one sentence on what will be different for the user — an outcome, not a mechanism ("a long report no longer freezes the cabinet", not "assembly moved to a background job").
+
+**Cause** — bugfix only: the observed reason it broke, one sentence. The diff shows what changed; the cause shows why that was the thing to change.
+
+**Chosen over** — when the task or the diff shows a real fork, close `Summary` with it: the rejected option and why, plus the price accepted. One or two lines, or a mini-table of options with pluses and minuses. No real fork — one line saying so.
+
+Then pick the smallest view that makes the key point clear.
 
 - Show logic or an algorithm as pseudocode:
 
@@ -86,6 +98,8 @@ sequenceDiagram
     UI->>Daemon: send expanded prompt
     Daemon-->UI: stream result
 ```
+
+GitHub-safe syntax in a PR body: the verb goes on the edge — `User -- "chooses a command" --> UI` — and every node is quoted — `Cron["Cron on the 1st"]`. The `A -->|text| B` form loses its `>` in a PR body and the diagram dies with a lexical error.
 
 - Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
 
