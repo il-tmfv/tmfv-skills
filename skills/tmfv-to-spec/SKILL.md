@@ -72,3 +72,5 @@ A description of the things that are out of scope for this spec.
 Any further notes about the feature.
 
 </spec-template>
+
+The spec is read by a fresh-context implementer — a sub-agent with no conversation memory — so write it for that reader: every decision the conversation settled is on the page, and every **relative reference** — "as it works today", "like the other types" — is written out as the concrete current behaviour ("an empty lookup sets dispatch status 58") or dropped.
