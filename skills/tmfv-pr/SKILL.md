@@ -1,6 +1,7 @@
 ---
 name: tmfv-pr
-description: Use when writing a PR body. The body is always written in Russian and saved to .tmfv/pr/.
+description: Only when the user asks for it by name. Write the PR body for the branch: always in Russian, saved to .tmfv/pr/.
+disable-model-invocation: true
 ---
 Always write the PR body **in Russian**. Keep code identifiers, file paths, and diagram labels untranslated.
 
