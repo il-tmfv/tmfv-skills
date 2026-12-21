@@ -15,7 +15,7 @@ The issue tracker is local markdown under `.tmfv/` in the repo root — hardcode
 
 Check with the user that these seams match their expectations.
 
-3. Resolve the task number from the conversation — a tracker key or a tracker link (`CORE-2401` → `core-2401`). If none is in context, ask the user; the prefix is mandatory, never write the spec without it. Write the spec using the template below to `.tmfv/specs/<task>-<feature-slug>.md`, with `Status: ready-for-agent` as its first line - no need for additional triage.
+3. Resolve the task number from the conversation — a tracker key or a tracker link (`CORE-2401` → `core-2401`). If none is in context, ask the user; the prefix is mandatory, never write the spec without it. Write the spec using the template below to `.tmfv/specs/<task>-<feature-slug>.md`, with `Status: ready-for-agent` as its first line — `needs-info` while Open Questions has entries (last paragraph) — and no further triage.
 
 <spec-template>
 
@@ -67,10 +67,16 @@ A list of testing decisions that were made. Include:
 
 A description of the things that are out of scope for this spec.
 
+## Open Questions
+
+A decision the conversation did not settle, one per entry: the question, the options, and what each option costs. Empty when every decision is settled.
+
 ## Further Notes
 
 Any further notes about the feature.
 
 </spec-template>
 
-The spec is read by a fresh-context implementer — a sub-agent with no conversation memory — so write it for that reader: every decision the conversation settled is on the page, and every **relative reference** — "as it works today", "like the other types" — is written out as the concrete current behaviour ("an empty lookup sets dispatch status 58") or dropped.
+The spec is read by a fresh-context implementer — a sub-agent with no conversation memory — so write it for that reader: every decision the conversation settled is on the page, and every **relative reference** — "as it works today", "like the other types" — is written out as the concrete current behaviour ("an empty lookup sets dispatch status 58") or dropped. The same for a moment the spec leans on without naming: «written once», «the first time», «never» each say when that moment is today and which cases never reach it ("the row is created at `/start` for a chat with a username; a chat without one gets it at the phone message").
+
+A decision the conversation did **not** settle goes to **Open Questions**: the question, the options, and what each option costs. Inside Implementation Decisions it reads as settled to that reader, and «check X; if so, do Y» reads as settled most of all — it is the shape an unsettled decision takes when it is written as an instruction. With entries there the spec starts with `Status: needs-info`; it becomes `ready-for-agent` when the last entry is answered (by the user, directly or through `tmfv-grilling`) and moved into Implementation Decisions.

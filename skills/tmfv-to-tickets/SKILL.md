@@ -54,13 +54,15 @@ Ask the user:
 
 Iterate until the user approves the breakdown.
 
+A design decision the spec left open — an **Open Questions** entry, or code that contradicts the spec — gets a question of its own, apart from the breakdown, in the format of `tmfv-grilling` (load `tmfv-grilling`, or read `../tmfv-grilling/SKILL.md`): its premises looked up first — the origin of the rule that blocks an option, the number of cases on each path — and every option priced. The answer settles the spec before the tickets that depend on it are written.
+
 ### 5. Publish the tickets
 
 Write the approved tickets to `.tmfv/tickets/<task>-<feature-slug>/`, one file per ticket, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-Do NOT modify the spec file.
+The one edit this skill makes to the spec: a decision settled in step 4 is appended to its Implementation Decisions with its date and removed from Open Questions, so the next reader — and the next run — starts from it. Everything else in the spec stays as it is.
 
 <local-ticket-template>
 
