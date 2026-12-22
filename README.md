@@ -46,6 +46,7 @@ Task artifacts always start with the task number (tracker key, e.g. `core-2401`)
 
 - `tmfv-to-spec` — conversation → spec in `.tmfv/specs/`
 - `tmfv-to-tickets` — spec → tracer-bullet tickets in `.tmfv/tickets/`
+- `tmfv-validate-spec` — read-only pre-flight of a spec and its tickets against the real code and the repo's rules before an implementer reads a ticket; findings by severity, no edits
 - `tmfv-implement` — implement a spec/ticket; affected tests only, no commits
 - `tmfv-implement-spec` — task-graph execution as a queue: one implementer subagent per ticket, one after the other, on a single integration branch in the main checkout
 - `tmfv-review-fix-loop` — review→fix rounds until zero hard findings; nothing committed

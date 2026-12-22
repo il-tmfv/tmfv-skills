@@ -34,13 +34,16 @@ Look for the originating spec, in this order:
 3. Legacy locations: a spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
+The spec found here feeds **both** reviewers: the Standards reviewer reads its decisions to tell a breach from a settled choice (first rule of step 3). Beside the spec, note its tickets (`.tmfv/tickets/<spec basename>/`) and exploration notes (`.tmfv/notes/<spec basename>/`, plus what the spec links to — an API contract note, a mock report) when they exist.
+
 ### 3. Identify the standards sources
 
 Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Three rules bind it:
 
-- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
+- **The task's decisions override the standards.** The spec's documented decisions — Testing Decisions, Out of Scope, the API contracts and schema changes among the Implementation Decisions, the mock references — are settled for this change. Read them before flagging: a missing test is answered by the seam the Testing Decisions name, an "unused" column or parameter by the API contract or the sibling repository that consumes it, a missing error surface by the mock that draws it inline.
+- **The repo overrides the baseline.** Where a documented repo standard endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
 
 Each smell reads *what it is* → *how to fix*; match it against the diff:
@@ -63,8 +66,9 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 **Standards sub-agent prompt** should include:
 
 - The path to the diff artifact from step 1 (a read-only sub-agent may have no shell: give it the file path, never a diff command).
+- The spec path from step 2, with the tickets and notes beside it when they exist — as **context for the standards, not a second spec review**. The reviewer reads the spec's documented decisions to tell a breach from a settled choice (first rule of step 3), a ticket's **Boundaries** for the border the code was allowed to fill, and its `## Comments` for what the implementer settled on the way; whether the diff implements the spec stays the Spec reviewer's job. Without a spec, say so in the prompt: the reviewer then applies the standards as written.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words. Write the report in Russian. If (a) and (b) come up empty, the whole report is exactly `No issues found.`"
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Documented task decisions override the standards: read the spec's Testing Decisions, Out of Scope, API contracts and mock references before flagging a missing test, an 'unused' column or parameter, or a missing error surface — where a decision settles the point, the standard does not apply. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words. Write the report in Russian. If (a) and (b) come up empty, the whole report is exactly `No issues found.`"
 
 **Spec sub-agent prompt** should include:
 
@@ -72,7 +76,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words. Write the report in Russian. If (a)–(c) come up empty, the whole report is exactly `No issues found.`"
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+If the spec is missing, the Standards sub-agent runs without that context and the Spec sub-agent is skipped; note this in the final report.
 
 ### 5. Aggregate
 
@@ -90,3 +94,5 @@ A change can pass one axis and fail the other:
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
 Reporting them separately stops one axis from masking the other.
+
+The Standards reviewer reads the spec too — not to check the diff against it, but because a documented decision settles whether a standard applies to this change. It still reports standards only; whether the diff implements the spec is the other axis.
