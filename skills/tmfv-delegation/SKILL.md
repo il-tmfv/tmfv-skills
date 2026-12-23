@@ -1,6 +1,6 @@
 ---
 name: tmfv-delegation
-description: Delegate heavy work to a full-tool sub-agent on a fresh context, its prompt a role file. Use when the user asks to delegate an implementation task to a sub-agent; for a change that crosses layers which must agree (service + endpoint + migration, context + schema + controller), locks, transactions, idempotency, hand-run commands that change DB state, or a bug a cheap model failed to fix — senior-worker; and for Figma/frontend design implementation — layouts, design-to-code, Code Connect, Tailwind UI — figma-worker.
+description: Delegating implementation work to a sub-agent — any writing task you hand off, whatever its size — runs through this skill: a full-tool sub-agent with a role file as its prompt. senior-worker for a change that crosses layers which must agree (service + endpoint + migration, context + schema + controller), locks, transactions, idempotency, hand-run commands that change DB state, or a bug a cheap model failed to fix; figma-worker for Figma/frontend design implementation — layouts, design-to-code, Code Connect, Tailwind UI.
 ---
 Sub-agents here are **capabilities**, not type names: dispatch each through the harness's sub-agent mechanism, with the type picked by what it may do and a fresh context window. A harness without sub-agents: run that step inline as its own pass, and say so.
 
