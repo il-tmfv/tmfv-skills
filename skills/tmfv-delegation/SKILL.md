@@ -15,7 +15,7 @@ Both roles run on **this session's model**. A cheap model is for mechanical work
 Reaching this skill **is** the decision to delegate — the user named it, or the task met a trigger; what follows chooses how, not whether.
 
 - **figma-worker** — a Figma layout, design-to-code, Code Connect mappings, Tailwind UI.
-- **senior-worker** — every other task that writes: a change across layers that must agree, locks, transactions, idempotency or data-rewriting migrations, hand-run commands that change DB state, a bug a cheap model already failed to fix — down to a small change this skill was invoked for by name.
+- **senior-worker** — every other task that writes: a change across layers that must agree, locks, transactions, idempotency or data-rewriting migrations, hand-run commands that change DB state, a bug a cheap model already failed to fix — down to a small change delegated on request.
 
 A task that needs both is two dispatches in their own lanes; the one that lands second gets the first's outcome in its task block.
 
