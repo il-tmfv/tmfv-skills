@@ -37,7 +37,7 @@ Done when every sentence stands on its own — none refers to "above", to the co
 
 A **full-tools** sub-agent, **in the background** — where sub-agents run only in the foreground, wait for its report, and say so — on this session's model: where the harness has a model choice, that is its default; a cheap one is the wrong pick here. Keep it **addressable** after its report — resident, or resumable through its session — so a question or a follow-up lands in the same context instead of a fresh one that reads everything again; where the harness keeps neither, a follow-up is a fresh child with the previous report and the answer in its task block.
 
-Done when its **handle** is written down: the id or the session path — the report itself where the harness keeps neither.
+Done when its **handle** is written down — the id of the addressable child, or the session path to resume; the report itself where the harness keeps neither.
 
 ### 5. Handle the report
 
