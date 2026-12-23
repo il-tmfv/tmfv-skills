@@ -1,6 +1,6 @@
 ---
 name: tmfv-delegation
-description: Delegate heavy work to a full-tool sub-agent on a fresh context, its prompt a role file. Use for a change that crosses layers which must agree (service + endpoint + migration, context + schema + controller), locks, transactions, idempotency, hand-run commands that change DB state, or a bug a cheap model failed to fix — senior-worker; and for Figma/frontend design implementation — layouts, design-to-code, Code Connect, Tailwind UI — figma-worker.
+description: Delegate heavy work to a full-tool sub-agent on a fresh context, its prompt a role file. Use when the user asks to delegate an implementation task to a sub-agent; for a change that crosses layers which must agree (service + endpoint + migration, context + schema + controller), locks, transactions, idempotency, hand-run commands that change DB state, or a bug a cheap model failed to fix — senior-worker; and for Figma/frontend design implementation — layouts, design-to-code, Code Connect, Tailwind UI — figma-worker.
 ---
 Sub-agents here are **capabilities**, not type names: dispatch each through the harness's sub-agent mechanism, with the type picked by what it may do and a fresh context window. A harness without sub-agents: run that step inline as its own pass, and say so.
 
@@ -35,15 +35,15 @@ Done when every sentence stands on its own — none refers to "above", to the co
 
 ### 4. Dispatch
 
-A **full-tools** sub-agent, **in the background**, on this session's model — where the harness has a model choice, that is its default; a cheap one is the wrong pick here. Keep it **addressable** after its report — resident, or resumable through its session — so a question or a follow-up lands in the same context instead of a fresh one that reads everything again.
+A **full-tools** sub-agent, **in the background** — where sub-agents run only in the foreground, wait for its report, and say so — on this session's model: where the harness has a model choice, that is its default; a cheap one is the wrong pick here. Keep it **addressable** after its report — resident, or resumable through its session — so a question or a follow-up lands in the same context instead of a fresh one that reads everything again; where the harness keeps neither, a follow-up is a fresh child with the previous report and the answer in its task block.
 
-Done when its **handle** is written down: the id, or the session path.
+Done when its **handle** is written down: the id or the session path — the report itself where the harness keeps neither.
 
 ### 5. Handle the report
 
 The role's report shape: *Implemented / Changed / Validation / Open risks / Recommended next step*. Three ways it goes:
 
-- **A question that needs a decision** — answer on the channel the question came by, and wait; the child continues in its context.
+- **A question that needs a decision** — answer on the channel the question came by, and wait; the child continues in its context. One that arrived in the report instead goes back as the step-4 follow-up.
 - **Accepted** — release the child: stop it through the harness's sub-agent mechanism, so it holds no process.
 - **Not the shape, or no changes where the task expected them** — send it back with what is missing. The role file bars a success summary without changes, so this is a defect of the run; read the second report the same way.
 
