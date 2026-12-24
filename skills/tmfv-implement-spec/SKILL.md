@@ -41,6 +41,4 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    The queue advances only on a **green report**: a clean tree, the ticket at `Status: done`, the reported test command passed. Otherwise send the gap back to the same implementer — where the harness keeps a finished sub-agent resumable, resume it; otherwise dispatch a fresh one with the gap in its brief. When the gap survives a second round, or is a decision, take it to the user: through the harness's structured question tool, or numbered markdown questions in chat.
 
-5. Once all tickets are done, load `tmfv-code-review` and review the integration branch. Fix all issues it raises in a single **implementer** sub-agent, with the same rules as in step 4: commits on the integration branch, affected tests, a green report.
-
-6. Report the integration branch.
+5. Once all tickets are done, report the integration branch.

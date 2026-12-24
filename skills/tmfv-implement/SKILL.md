@@ -11,6 +11,4 @@ Load `tmfv-tdd` where possible, at pre-agreed seams — through the harness's sk
 
 Run typechecking regularly and the tests covering the files you touched. Do NOT run the full test suite unless the user asks for it.
 
-Once done, load `tmfv-code-review` to review the work.
-
 Do NOT commit. Leave the changes in the working tree; the user commits manually.

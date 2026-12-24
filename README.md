@@ -49,10 +49,8 @@ Task artifacts always start with the task number (tracker key, e.g. `core-2401`)
 - `tmfv-validate-spec` — read-only pre-flight of a spec and its tickets against the real code and the repo's rules before an implementer reads a ticket; findings by severity, no edits
 - `tmfv-implement` — implement a spec/ticket; affected tests only, no commits
 - `tmfv-implement-spec` — task-graph execution as a queue: one implementer subagent per ticket, one after the other, on a single integration branch in the main checkout
-- `tmfv-review-fix-loop` — review→fix rounds until zero hard findings; nothing committed
-- `tmfv-ocr-review-fix-loop` — same loop with the `ocr` CLI as the per-round detector and the expert agent only on clean rounds; WIP commits + soft reset
-- `tmfv-code-review` — two-axis review (Standards + Spec)
-- `tmfv-code-review-expert` — SOLID/security/reliability review
+- `tmfv-review-fix-loop` — review→fix rounds with `tmfv-code-review` until zero hard findings; nothing committed
+- `tmfv-code-review` — three-axis review (Standards + Spec + Quality: bugs, security, SOLID, dead code); every finding tagged P0–P3 and hard/judgement
 - `tmfv-deslop` — strip AI slop from the branch diff; behavior unchanged
 - `tmfv-grilling` — relentless interview over a design tree
 - `tmfv-grill-with-docs` — grilling + domain modeling

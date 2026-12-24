@@ -50,15 +50,18 @@ capabilities with fallbacks):
 
 ## ChatPush/agent-skills (no license)
 
-`skills/tmfv-code-review-expert/` (including `references/`) is derived from
+`skills/tmfv-code-review/references/expert/` and the Quality axis of
+`skills/tmfv-code-review/SKILL.md` (its severity scale, diff-scope and
+closed-trace rules, next-steps options) are derived from the former
+`tmfv-code-review-expert` skill, vendored from
 <https://github.com/ChatPush/agent-skills>, which had **no LICENSE file** at
 the time of vendoring. Reuse permission has been granted by the upstream
-author; if that permission is ever revoked, remove this skill before
+author; if that permission is ever revoked, delete
+`skills/tmfv-code-review/references/expert/` and the Quality axis before
 distributing the repository.
 
 ## Original work
 
-`skills/tmfv-review-fix-loop/`, `skills/tmfv-ocr-review-fix-loop/`,
-`skills/tmfv-qa-guide/`, `skills/tmfv-console-script/`,
+`skills/tmfv-review-fix-loop/`, `skills/tmfv-qa-guide/`, `skills/tmfv-console-script/`,
 `skills/tmfv-add-skill/` and all baked-in overrides are original work, covered
 by this repository's MIT license.
