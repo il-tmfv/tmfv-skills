@@ -39,6 +39,7 @@ All agent working files live under `.tmfv/` in the repo root of the target proje
 | `.tmfv/handoffs/` | conversation handoffs (`tmfv-handoff`, `<YYYY-MM-DD>-<slug>.md`) |
 | `.tmfv/scripts/` | console scripts (`tmfv-console-script`, `<task>-<slug>.rb` / `.exs`) |
 | `.tmfv/pr/` | PR bodies (`tmfv-pr`) |
+| `.tmfv/reviews/` | drafts of reviews of other people's PRs (`tmfv-review-pr`, `pr-<number>-<slug>.md`) |
 
 Task artifacts always start with the task number (tracker key, e.g. `core-2401`): `core-2401-push-limit.md`, `core-2401-push-limit/01-schema.md`. If the number isn't in context, the skill asks for it — the prefix is never omitted.
 
@@ -51,6 +52,7 @@ Task artifacts always start with the task number (tracker key, e.g. `core-2401`)
 - `tmfv-implement-spec` — task-graph execution as a queue: one implementer subagent per ticket, one after the other, on a single integration branch in the main checkout
 - `tmfv-review-fix-loop` — review→fix rounds with `tmfv-code-review` until zero hard findings; nothing committed
 - `tmfv-code-review` — three-axis review (Standards + Spec + Quality: bugs, security, SOLID, dead code); every finding tagged P0–P3 and hard/judgement
+- `tmfv-review-pr` — review of someone else's PR: description vs diff, audit of existing bot and human comments, code via `tmfv-code-review`; drafts P0–P3 rated comments and posts only what the user approves → `.tmfv/reviews/`
 - `tmfv-deslop` — strip AI slop from the branch diff; behavior unchanged
 - `tmfv-grilling` — relentless interview over a design tree
 - `tmfv-grill-with-docs` — grilling + domain modeling

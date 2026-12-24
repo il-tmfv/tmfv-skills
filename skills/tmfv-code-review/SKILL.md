@@ -1,6 +1,6 @@
 ---
 name: tmfv-code-review
-description: 'Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X", or wants their changes checked for bugs, security risks or SOLID violations. Reviews the diff since a fixed point along three axes — Standards, Spec, Quality — in parallel sub-agents, and reports them side by side.'
+description: 'Use when the user wants to review a branch, work-in-progress changes, or asks to "review since X", or wants their changes checked for bugs, security risks or SOLID violations. Reviews the diff since a fixed point along three axes — Standards, Spec, Quality — in parallel sub-agents, and reports them side by side.'
 ---
 Three-axis review of the diff between a fixed point and the working tree:
 
