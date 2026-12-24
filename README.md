@@ -39,7 +39,7 @@ All agent working files live under `.tmfv/` in the repo root of the target proje
 | `.tmfv/handoffs/` | conversation handoffs (`tmfv-handoff`, `<YYYY-MM-DD>-<slug>.md`) |
 | `.tmfv/scripts/` | console scripts (`tmfv-console-script`, `<task>-<slug>.rb` / `.exs`) |
 | `.tmfv/pr/` | PR bodies (`tmfv-pr`) |
-| `.tmfv/reviews/` | drafts of reviews of other people's PRs (`tmfv-review-pr`, `pr-<number>-<slug>.md`) |
+| `.tmfv/reviews/` | drafts of reviews of other people's PRs (`tmfv-review-pr`, `<task>-pr-<number>-<slug>.md`) |
 
 Task artifacts always start with the task number (tracker key, e.g. `core-2401`): `core-2401-push-limit.md`, `core-2401-push-limit/01-schema.md`. If the number isn't in context, the skill asks for it — the prefix is never omitted.
 

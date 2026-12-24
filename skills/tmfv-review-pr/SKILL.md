@@ -17,11 +17,13 @@ GitHub commands for every step live in [`references/github.md`](references/githu
 
 Take the PR link or number from the request; ask for it if absent. Fetch its metadata: title, body, author, state, draft flag, base and head refs, head SHA, linked issues, commits, CI checks. Note who the current GitHub user is: their own earlier comments on this PR are a re-review to check, not someone else's opinion.
 
-Write the PR title, link, author and body verbatim, plus the text of every linked issue or ticket you can open (a tracker the harness can reach counts; an unreachable one is named with its link), into `## Описание PR` of the draft file `.tmfv/reviews/pr-<number>-<slug>.md` in the repo root of the main checkout.
+**Task key.** Resolve the task number — the internal tracker key this PR belongs to, e.g. `core-123`, `it-234` — from the PR title, then its body, then its commit messages (a bare key or a tracker link; `CORE-123` → `core-123`). One key found: take it. None, or several different ones: ask the user through the harness's structured question tool (fallback: a numbered markdown question in chat, with the found keys as options); the key is mandatory and leads the draft file's name.
+
+Write the PR title, link, author and body verbatim, plus the text of every linked issue or ticket you can open (a tracker the harness can reach counts; an unreachable one is named with its link), into `## Описание PR` of the draft file `.tmfv/reviews/<task>-pr-<number>-<slug>.md` in the repo root of the main checkout.
 
 **CI is a readiness marker.** Record the overall state of the head SHA's checks — passed, failed or pending — and the names of the failed checks. The state is all you take: why a check failed stays out of this review. A failed or pending CI means the PR is not quite ready for review; it heads the step 7 summary.
 
-Done when the metadata and the CI state are fetched, the draft file exists with `## Описание PR` filled, and the PR is open. A merged or closed PR: say so and ask whether to continue.
+Done when the metadata and the CI state are fetched, the task key is known, the draft file exists with `## Описание PR` filled, and the PR is open. A merged or closed PR: say so and ask whether to continue.
 
 ### 2. Get the code
 
